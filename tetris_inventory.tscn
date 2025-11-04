@@ -1,0 +1,57 @@
+[gd_scene load_steps=12 format=3 uid="uid://dx86234kxp1ur"]
+
+[ext_resource type="Script" uid="uid://cb4aufnrp256e" path="res://content/UI/Inventory/inventory.gd" id="1_qul85"]
+[ext_resource type="Script" uid="uid://0jlsmvn2luwe" path="res://content/UI/Inventory/item_grid.gd" id="1_vw86j"]
+[ext_resource type="PackedScene" uid="uid://c3myjfs7su1ni" path="res://content/UI/Inventory/inventory_item.tscn" id="2_lsimy"]
+[ext_resource type="Script" uid="uid://dttjy8l3fgchc" path="res://content/resources/item_data.gd" id="2_qpu3i"]
+[ext_resource type="PackedScene" uid="uid://b3q3blp1fmvsf" path="res://content/UI/Inventory/inventory_slot.tscn" id="2_rke4h"]
+[ext_resource type="Texture2D" uid="uid://ceg6a571k8ntl" path="res://content/UI/Inventory/inventory item 2.png" id="4_76h80"]
+[ext_resource type="Texture2D" uid="uid://jvxlopukifp" path="res://content/UI/Inventory/inventory item 3.png" id="5_8dsxf"]
+[ext_resource type="Texture2D" uid="uid://bweyj4edfniei" path="res://content/UI/Inventory/inventory item 1.png" id="5_mprka"]
+
+[sub_resource type="Resource" id="Resource_8dsxf"]
+script = ExtResource("2_qpu3i")
+name = "2x1"
+texture = ExtResource("4_76h80")
+dimensions = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://dttjy8l3fgchc"
+
+[sub_resource type="Resource" id="Resource_mprka"]
+script = ExtResource("2_qpu3i")
+name = "2x2"
+texture = ExtResource("5_8dsxf")
+dimensions = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://dttjy8l3fgchc"
+
+[sub_resource type="Resource" id="Resource_j2ne3"]
+script = ExtResource("2_qpu3i")
+name = "smol 1x1"
+texture = ExtResource("5_mprka")
+dimensions = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://dttjy8l3fgchc"
+
+[node name="TetrisInventory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Inventory" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qul85")
+items = Array[ExtResource("2_qpu3i")]([SubResource("Resource_8dsxf"), SubResource("Resource_mprka"), SubResource("Resource_j2ne3")])
+inventory_item_scene = ExtResource("2_lsimy")
+
+[node name="ItemGrid" type="GridContainer" parent="Inventory"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+script = ExtResource("1_vw86j")
+inventory_slot_scene = ExtResource("2_rke4h")
+dimensions = Vector2i(4, 4)
